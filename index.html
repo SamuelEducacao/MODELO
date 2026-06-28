@@ -1,365 +1,276 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Plataforma digital de apoio técnico à Assessoria Técnica para Implementação da BNCC da Computação e da Educação Digital."
-    />
-    <title>Assessoria Técnica para Implementação da BNCC da Computação e da Educação Digital</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <header id="inicio" class="hero section section--dark">
-      <div class="hero__bg"></div>
-      <div class="container hero__content fade-in">
-        <div class="hero__text">
-          <p class="chip">Plataforma Digital de Apoio Técnico</p>
-          <h1>Assessoria Técnica para Implementação da BNCC da Computação e da Educação Digital</h1>
-          <p class="hero__subtitle">
-            Ambiente institucional de apoio às redes públicas de ensino para implementação curricular, formação docente e acompanhamento sistemático da Educação Digital, com base na BNCC da Computação.
-          </p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma Web Inicial | SAM</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --paper:#ffffff;
+      --ink:#172033;
+      --muted:#647086;
+      --line:#e6ebf2;
+      --brand:#123a63;
+      --brand-2:#0d6b8f;
+      --accent:#13b981;
+      --soft:#eef7fb;
+      --soft-green:#ecfdf5;
+      --shadow:0 18px 50px rgba(18,58,99,.10);
+      --radius:24px;
+    }
 
-          <nav class="hero__actions" aria-label="Ações principais da plataforma">
-            <a class="btn btn--primary" href="#estrutura-assessoria">Conhecer estrutura da assessoria</a>
-            <a class="btn btn--soft" href="#documentos">Acessar referências técnicas</a>
-            <a class="btn btn--soft" href="diagnostico.html">Responder diagnóstico</a>
-          </nav>
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:radial-gradient(circle at top left, #e9f6fb 0, transparent 34%), var(--bg);
+      color:var(--ink);
+      line-height:1.55;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px, calc(100% - 36px)); margin:auto}
+
+    .topbar{
+      position:sticky;top:0;z-index:20;
+      backdrop-filter: blur(16px);
+      background:rgba(245,247,251,.82);
+      border-bottom:1px solid rgba(230,235,242,.75);
+    }
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.04em;font-size:1.35rem;color:var(--brand)}
+    .mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:white;box-shadow:0 10px 25px rgba(18,58,99,.20)}
+    .navlinks{display:flex;gap:20px;color:var(--muted);font-size:.94rem}
+    .navlinks a:hover{color:var(--brand)}
+    .cta-small{background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:.9rem}
+
+    .hero{padding:70px 0 52px}
+    .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:34px;align-items:stretch}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.72);color:var(--brand);font-weight:700;font-size:.82rem;margin-bottom:22px}
+    h1{font-size:clamp(2.35rem, 5vw, 4.8rem);line-height:.98;letter-spacing:-.075em;margin:0 0 22px;color:#111827}
+    .lead{font-size:1.14rem;color:var(--muted);max-width:650px;margin:0 0 28px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{border:0;border-radius:16px;padding:14px 18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:9px;font-size:.95rem}
+    .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:white;box-shadow:0 16px 36px rgba(18,58,99,.20)}
+    .btn-ghost{background:white;color:var(--brand);border:1px solid var(--line)}
+
+    .profile-card{background:rgba(255,255,255,.84);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column;justify-content:space-between;min-height:420px;overflow:hidden;position:relative}
+    .profile-card:before{content:"";position:absolute;inset:-80px -60px auto auto;width:220px;height:220px;border-radius:999px;background:rgba(19,185,129,.16)}
+    .photo-placeholder{height:230px;border-radius:20px;background:linear-gradient(135deg,#dceef6,#f6fbfd);border:1px dashed #b6cada;display:grid;place-items:center;color:var(--muted);font-weight:700;text-align:center;padding:20px;position:relative}
+    .profile-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+    .mini{background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:14px}
+    .mini strong{display:block;font-size:1.25rem;color:var(--brand)}
+    .mini span{font-size:.82rem;color:var(--muted)}
+
+    section{padding:34px 0}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px}
+    .section-head h2{font-size:clamp(1.65rem, 3vw, 2.45rem);letter-spacing:-.055em;margin:0;color:#111827}
+    .section-head p{margin:0;color:var(--muted);max-width:540px}
+
+    .card{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 36px rgba(18,58,99,.07);padding:24px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .feature h3,.course h3{margin:12px 0 8px;font-size:1.1rem;letter-spacing:-.025em}
+    .feature p,.course p{margin:0;color:var(--muted);font-size:.95rem}
+    .icon{width:42px;height:42px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--brand);font-weight:900}
+
+    .course{display:flex;flex-direction:column;gap:14px}
+    .course-img{height:132px;border-radius:18px;background:linear-gradient(135deg,#e8f3fb,#f7fbff);border:1px dashed #c7d9e8;display:grid;place-items:center;color:var(--muted);font-weight:700;font-size:.9rem;text-align:center}
+    .tagrow{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{background:#eef6ff;color:#22577a;border:1px solid #d9ebfb;border-radius:999px;padding:5px 9px;font-size:.78rem;font-weight:700}
+
+    .lead-lab{background:linear-gradient(135deg,#102f50,#0b5c7c);color:white;border-radius:32px;padding:32px;box-shadow:0 24px 60px rgba(18,58,99,.22);overflow:hidden;position:relative}
+    .lead-lab:before{content:"";position:absolute;width:340px;height:340px;border-radius:999px;background:rgba(255,255,255,.08);right:-140px;top:-160px}
+    .lead-lab h2{margin:0 0 8px;font-size:2rem;letter-spacing:-.055em}
+    .lead-lab p{color:rgba(255,255,255,.78);margin:0 0 24px;max-width:720px}
+    .lead-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative}
+    .tool{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px;min-height:132px}
+    .tool strong{display:block;margin-bottom:6px}
+    .tool span{font-size:.86rem;color:rgba(255,255,255,.75)}
+
+    .form-panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:start}
+    .form-note{background:var(--soft-green);border:1px solid #c9f2df;color:#0f5132;border-radius:22px;padding:22px}
+    form{display:grid;gap:12px}
+    label{font-size:.82rem;font-weight:800;color:var(--brand)}
+    input,select,textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 14px;font:inherit;background:#fff;color:var(--ink);outline:none}
+    textarea{min-height:108px;resize:vertical}
+    input:focus,select:focus,textarea:focus{border-color:#8dc9e2;box-shadow:0 0 0 4px rgba(13,107,143,.10)}
+    .status{font-size:.9rem;color:var(--muted);min-height:22px}
+
+    .gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:14px}
+    .shot{min-height:170px;border-radius:22px;border:1px dashed #c7d9e8;background:linear-gradient(135deg,#f8fbff,#e9f4fa);display:grid;place-items:center;color:var(--muted);font-weight:700;text-align:center;padding:18px}
+    .shot.big{grid-row:span 2;min-height:354px}
+
+    .footer{padding:36px 0 56px;color:var(--muted)}
+    .footer-box{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+    @media (max-width:900px){
+      .hero-grid,.grid-3,.grid-2,.lead-tools,.form-panel,.gallery{grid-template-columns:1fr}
+      .navlinks{display:none}
+      .shot.big{min-height:220px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <div class="brand"><div class="mark">S</div><span>SAM</span></div>
+      <nav class="navlinks">
+        <a href="#sobre">Sobre</a>
+        <a href="#cursos">Cursos</a>
+        <a href="#leads">Diagnósticos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a href="#contato" class="cta-small">Tenho interesse</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Plataforma Web • Formação Profissional</div>
+          <h1>[Nome da profissional ou empresa]</h1>
+          <p class="lead">Espaço digital para apresentar formações, divulgar cursos, registrar interessados e criar relacionamento com pessoas que buscam desenvolvimento profissional.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#diagnostico">Descobrir curso ideal</a>
+            <a class="btn btn-ghost" href="#cursos">Ver formações</a>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <div class="photo-placeholder">Foto principal / imagem institucional</div>
+          <div class="profile-meta">
+            <div class="mini"><strong>+XX</strong><span>anos de experiência</span></div>
+            <div class="mini"><strong>+XX</strong><span>alunos atendidos</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Apresentação institucional</h2>
+          <p>Espaço para contar a história, trajetória, diferenciais e propósito do trabalho desenvolvido.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card feature"><div class="icon">01</div><h3>Quem sou</h3><p>[Texto breve sobre a profissional, formação, experiência e atuação.]</p></article>
+          <article class="card feature"><div class="icon">02</div><h3>Como posso ajudar</h3><p>[Descrição dos serviços, cursos, palestras, mentorias ou consultorias.]</p></article>
+          <article class="card feature"><div class="icon">03</div><h3>Para quem é</h3><p>[Público-alvo: profissionais, equipes, empresas, instituições ou interessados.]</p></article>
         </div>
       </div>
-    </header>
+    </section>
 
-    <main>
-      <section id="apresentacao-assessoria" class="section section--light">
-        <div class="container">
-          <div class="section__header fade-in">
-            <h2>Apresentação da Assessoria</h2>
-            <p>
-              A assessoria técnica tem como finalidade apoiar redes públicas de ensino na implementação da BNCC da Computação e da Educação Digital, por meio de um processo estruturado que integra diagnóstico, construção curricular, planejamento da implementação, formação continuada e acompanhamento técnico.
-            </p>
-            <p>
-              O trabalho considera a realidade de cada rede, promovendo alinhamento entre currículo, práticas pedagógicas e desenvolvimento profissional docente.
-            </p>
-          </div>
+    <section id="cursos">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Cursos e formações</h2>
+          <p>Cards preparados para divulgar cursos atuais, turmas futuras e listas de interesse.</p>
         </div>
-      </section>
-
-      <section id="estrutura-assessoria-etapas" class="section section--light">
-        <div class="container">
-          <div class="section__header fade-in">
-            <h2>Estrutura da Assessoria</h2>
-            <p>
-              A assessoria técnica está organizada em etapas integradas que orientam a implementação da BNCC da Computação e da Educação Digital nas redes de ensino.
-            </p>
-            <p>Diagnóstico — levantamento técnico-pedagógico da rede para subsidiar decisões institucionais</p>
-            <p>Construção Curricular — elaboração ou adequação do currículo conforme a BNCC e a realidade local</p>
-            <p>Planejamento da Implementação — definição de estratégias pedagógicas e organizacionais</p>
-            <p>Formação Continuada — desenvolvimento profissional docente vinculado ao currículo</p>
-            <p>Acompanhamento e Avaliação — monitoramento contínuo com base em indicadores e evidências</p>
-          </div>
+        <div class="grid-3">
+          <article class="card course"><div class="course-img">Imagem do curso</div><div class="tagrow"><span class="tag">Presencial</span><span class="tag">Lista de interesse</span></div><h3>[Nome do curso]</h3><p>[Descrição curta da formação e benefício principal para o participante.]</p><a class="btn btn-ghost" href="#contato">Tenho interesse</a></article>
+          <article class="card course"><div class="course-img">Imagem do curso</div><div class="tagrow"><span class="tag">Online</span><span class="tag">Em breve</span></div><h3>[Nome do curso]</h3><p>[Descrição curta da formação e benefício principal para o participante.]</p><a class="btn btn-ghost" href="#contato">Entrar na lista</a></article>
+          <article class="card course"><div class="course-img">Imagem do curso</div><div class="tagrow"><span class="tag">Empresa</span><span class="tag">Sob demanda</span></div><h3>[Formação para equipes]</h3><p>[Descrição curta para empresas, escolas ou instituições.]</p><a class="btn btn-ghost" href="#contato">Solicitar proposta</a></article>
         </div>
-      </section>
-
-      <section id="comecar" class="section section--light">
-        <div class="container">
-          <div class="section__header fade-in">
-            <h2>Posicionamento Institucional</h2>
-            <p>
-              Esta plataforma foi estruturada para apoiar tecnicamente a implementação da BNCC da
-              Computação e da Educação Digital nas redes públicas, com foco em decisões pedagógicas
-              fundamentadas, articulação curricular e fortalecimento da formação docente.
-            </p>
-          </div>
-
-          <div class="split-layout split-layout--institutional fade-in">
-            <figure class="split-layout__media split-layout__media--foto1">
-              <img src="foto1.png" alt="Equipe institucional em ambiente de trabalho colaborativo" />
-            </figure>
-            <div class="split-layout__content">
-              <p class="chip chip--light">Imagem institucional</p>
-              <h3>Atuação técnica com foco em governança curricular</h3>
-              <p>
-                A assessoria articula gestão, coordenação pedagógica e formação docente em um fluxo
-                estruturado de apoio às redes, garantindo coerência entre planejamento, execução e
-                acompanhamento da implementação.
-              </p>
-            </div>
-          </div>
-
-          <div class="card-grid card-grid--4">
-            <article class="card fade-in" tabindex="0">
-              <span class="card__icon" aria-hidden="true">🧭</span>
-              <h3>Diagnóstico Técnico-Pedagógico</h3>
-              <p>Levantamento institucional para compreender contexto, capacidades e necessidades da rede.</p>
-            </article>
-
-            <article class="card fade-in" tabindex="0">
-              <span class="card__icon" aria-hidden="true">🧩</span>
-              <h3>Construção e Adequação Curricular</h3>
-              <p>Alinhamento do currículo às competências e habilidades da BNCC da Computação.</p>
-            </article>
-
-            <article class="card fade-in" tabindex="0">
-              <span class="card__icon" aria-hidden="true">🎯</span>
-              <h3>Planejamento da Implementação</h3>
-              <p>Definição de metas, fluxos e estratégias para execução coordenada nas unidades escolares.</p>
-            </article>
-
-            <article class="card fade-in" tabindex="0">
-              <span class="card__icon" aria-hidden="true">📈</span>
-              <h3>Acompanhamento e Avaliação</h3>
-              <p>Monitoramento contínuo da implementação com foco em evidências e melhoria pedagógica.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="estrutura-assessoria" class="section section--dark section--highlight">
-        <div class="container">
-          <div class="highlight fade-in">
-            <div>
-              <p class="chip">Estrutura da Assessoria</p>
-              <h2>Estrutura da Assessoria</h2>
-              <p>
-                A assessoria técnica está organizada em cinco eixos integrados, que orientam o
-                apoio às redes de ensino desde o diagnóstico inicial até o acompanhamento da
-                implementação curricular.
-              </p>
-            </div>
-
-            <ol class="steps" aria-label="Eixos da assessoria técnica">
-              <li class="step fade-in">
-                <span class="step__number">1</span>
-                <div>
-                  <h3>Diagnóstico</h3>
-                  <p>Mapeamento técnico-pedagógico da rede para subsidiar decisões institucionais.</p>
-                </div>
-              </li>
-              <li class="step fade-in">
-                <span class="step__number">2</span>
-                <div>
-                  <h3>Construção/Adequação Curricular</h3>
-                  <p>Revisão dos referenciais curriculares para integração da BNCC da Computação.</p>
-                </div>
-              </li>
-              <li class="step fade-in">
-                <span class="step__number">3</span>
-                <div>
-                  <h3>Planejamento da Implementação</h3>
-                  <p>Organização das etapas de execução, governança e suporte pedagógico às escolas.</p>
-                </div>
-              </li>
-              <li class="step fade-in">
-                <span class="step__number">4</span>
-                <div>
-                  <h3>Formação Continuada</h3>
-                  <p>Desenvolvimento profissional docente vinculado ao currículo e às práticas de sala de aula.</p>
-                </div>
-              </li>
-              <li class="step fade-in">
-                <span class="step__number">5</span>
-                <div>
-                  <h3>Acompanhamento e Avaliação</h3>
-                  <p>Monitoramento de indicadores e retroalimentação técnica para qualificação contínua.</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section id="objetivos-assessoria" class="section section--light">
-        <div class="container">
-          <div class="section__header fade-in">
-            <h2>Objetivos da Assessoria</h2>
-            <p><strong>Objetivo Geral</strong></p>
-            <p>
-              Apoiar tecnicamente a implementação curricular da BNCC da Computação e da Educação Digital nas redes públicas de ensino.
-            </p>
-            <p><strong>Objetivos Específicos</strong></p>
-            <p>Realizar diagnóstico técnico-pedagógico da rede</p>
-            <p>Elaborar ou adequar o currículo conforme a realidade local</p>
-            <p>Planejar a implementação pedagógica nas escolas</p>
-            <p>Promover formação continuada de professores e gestores</p>
-            <p>Acompanhar e monitorar a implementação curricular</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="documentos" class="section section--light">
-        <div class="container">
-          <div class="section__header fade-in">
-            <h2>Documentos e Referências Técnicas</h2>
-            <p>
-              Conjunto de materiais institucionais para apoiar a implementação da BNCC da
-              Computação e da Educação Digital com coerência pedagógica e curricular.
-            </p>
-          </div>
-
-          <div class="docs-list">
-            <article class="doc-card fade-in">
-              <h3>Referenciais de Implementação da BNCC da Computação</h3>
-              <p>Diretrizes para apoiar gestores e equipes pedagógicas na organização curricular.</p>
-              <a class="btn btn--soft" href="referenciais-bncc.html">Abrir documento</a>
-            </article>
-            <article class="doc-card fade-in">
-              <h3>Orientações para Construção e Adequação Curricular</h3>
-              <p>Subsídios técnicos para alinhamento de competências e habilidades nos territórios.</p>
-              <span class="btn btn--soft btn--disabled" aria-disabled="true">Em breve</span>
-            </article>
-            <article class="doc-card fade-in">
-              <h3>Protocolo de Acompanhamento da Implementação</h3>
-              <p>Instrumentos para monitoramento institucional e revisão contínua das estratégias.</p>
-              <span class="btn btn--soft btn--disabled" aria-disabled="true">Em breve</span>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="diagnostico" class="section section--dark section--muted">
-        <div class="container">
-          <div class="section__header fade-in">
-            <p class="chip">Eixo estruturante</p>
-            <h2>Diagnóstico Técnico-Pedagógico</h2>
-            <p>
-              O diagnóstico técnico-pedagógico constitui a etapa inicial da assessoria técnica,
-              sendo responsável por produzir evidências sobre o contexto da rede, suas capacidades
-              institucionais e necessidades formativas.
-            </p>
-            <p>
-              A partir dos resultados, são orientadas as etapas de construção curricular,
-              planejamento da implementação, formação continuada e acompanhamento institucional.
-            </p>
-          </div>
-
-          <div class="card-grid card-grid--3 diagnostico__grid">
-            <article class="card fade-in" tabindex="0">
-              <span class="card__icon" aria-hidden="true">💻</span>
-              <h3>Práticas Pedagógicas com Tecnologias Digitais</h3>
-              <p>
-                Analisa a integração das tecnologias no ensino, nas metodologias e no
-                desenvolvimento das aprendizagens.
-              </p>
-            </article>
-
-            <article class="card fade-in" tabindex="0">
-              <span class="card__icon" aria-hidden="true">🛡️</span>
-              <h3>Cidadania Digital</h3>
-              <p>
-                Verifica ações relacionadas ao uso ético, seguro, responsável e crítico das
-                tecnologias nos contextos escolares.
-              </p>
-            </article>
-
-            <article class="card fade-in" tabindex="0">
-              <span class="card__icon" aria-hidden="true">📚</span>
-              <h3>Formação Docente</h3>
-              <p>
-                Identifica necessidades de desenvolvimento profissional vinculadas aos referenciais
-                curriculares da BNCC da Computação.
-              </p>
-            </article>
-          </div>
-
-          <div class="diagnostico__cta fade-in">
-            <a
-              class="btn btn--primary btn--large js-pulse-on-click"
-              href="diagnostico.html"
-              aria-label="Acessar página de diagnóstico técnico-pedagógico institucional"
-            >
-              Acessar Diagnóstico Técnico-Pedagógico
-            </a>
-            <p class="diagnostico__microtext">
-              As respostas serão utilizadas exclusivamente para fins pedagógicos e institucionais,
-              no âmbito do acompanhamento e monitoramento da implementação.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="formacao" class="section section--light">
-        <div class="container">
-          <div class="split-layout split-layout--alt fade-in">
-            <figure class="split-layout__media split-layout__media--foto2">
-              <img src="foto2.png" alt="Momento formativo com abordagem colaborativa e dinâmica" />
-            </figure>
-            <div class="split-layout__content">
-              <p class="chip chip--light">Formação continuada</p>
-              <h2>Formação com abordagem prática e humana</h2>
-              <p>
-                Para fortalecer a cultura digital nas redes, a formação continuada combina base
-                técnica, experimentação pedagógica e trocas entre pares, em um percurso progressivo
-                e aplicável ao cotidiano escolar.
-              </p>
-            </div>
-          </div>
-
-          <div class="section__header fade-in">
-            <h2>Formação Continuada Vinculada ao Currículo</h2>
-            <p>
-              Acervo técnico-formativo para apoiar equipes gestoras e docentes na implementação
-              qualificada da BNCC da Computação e da Educação Digital.
-            </p>
-          </div>
-
-          <div class="library-grid">
-            <article class="library-card fade-in">
-              <span>📘</span>
-              <div>
-                <h3>Guia de Práticas Curriculares</h3>
-                <p>Subsídios para desdobrar habilidades em sequências didáticas contextualizadas.</p>
-              </div>
-            </article>
-            <article class="library-card fade-in">
-              <span>🎥</span>
-              <div>
-                <h3>Trilhas Formativas para Docentes</h3>
-                <p>Conteúdos de formação continuada articulados ao planejamento pedagógico da rede.</p>
-              </div>
-            </article>
-            <article class="library-card fade-in">
-              <span>🧩</span>
-              <div>
-                <h3>Protocolos de Monitoramento</h3>
-                <p>Referências para acompanhamento técnico e avaliação da implementação curricular.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="citacao-pedagogica" class="section section--institutional section--dark">
-        <div class="container">
-          <blockquote class="institutional-quote fade-in">
-            <p class="institutional-quote__text">
-              “A implementação curricular exige intencionalidade pedagógica, formação continuada e
-              acompanhamento sistemático para produzir equidade e aprendizagem.”
-            </p>
-            <cite class="institutional-quote__author">— Referência institucional da assessoria técnica</cite>
-          </blockquote>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="container">
-        <h2>Assessoria Técnica para Implementação da BNCC da Computação e da Educação Digital</h2>
-        <p>
-          Plataforma digital de apoio técnico à implementação curricular nas redes públicas de
-          ensino.
-        </p>
-        <p>Coordenação técnica: Assessoria de Educação Digital e Computação</p>
-        <p>© 2026 • Secretaria de Educação • Todos os direitos reservados.</p>
       </div>
-    </footer>
+    </section>
 
-    <script src="script.js"></script>
-  </body>
+    <section id="leads">
+      <div class="wrap lead-lab">
+        <h2>Estratégias de captação de leads</h2>
+        <p>Além do contato direto, a página pode atrair interessados por meio de ferramentas úteis, diagnósticos e conteúdos que geram valor antes da venda.</p>
+        <div class="lead-tools">
+          <div class="tool"><strong>Diagnóstico de perfil</strong><span>Indica cursos conforme objetivo, área e momento profissional.</span></div>
+          <div class="tool"><strong>Teste de conhecimento</strong><span>Gera um resultado simples e sugere próximos passos.</span></div>
+          <div class="tool"><strong>Lista de espera</strong><span>Organiza interessados antes da abertura de novas turmas.</span></div>
+          <div class="tool"><strong>Pesquisa de temas</strong><span>Mostra quais assuntos têm mais demanda para novos cursos.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagnostico">
+      <div class="wrap form-panel">
+        <div class="form-note">
+          <h2>Formulário simulado</h2>
+          <p>Este bloco representa um formulário próprio da página. Na versão final, ele poderá enviar os dados diretamente para uma Planilha Google por meio de um Web App do Google Apps Script, sem precisar usar Google Forms.</p>
+        </div>
+        <div class="card">
+          <form id="leadForm">
+            <div><label>Nome</label><input name="nome" placeholder="Seu nome" required /></div>
+            <div><label>WhatsApp</label><input name="whatsapp" placeholder="(00) 00000-0000" required /></div>
+            <div><label>Área de interesse</label><select name="interesse"><option>Escolha uma opção</option><option>Cursos</option><option>Palestras</option><option>Mentoria</option><option>Formação para equipes</option></select></div>
+            <div><label>Objetivo profissional</label><textarea name="objetivo" placeholder="Conte brevemente o que você procura."></textarea></div>
+            <button class="btn btn-primary" type="submit">Enviar interesse</button>
+            <div class="status" id="status">Simulação: nenhum dado será enviado nesta prévia.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Galeria institucional</h2>
+          <p>Área para fotos de eventos, formações, bastidores, turmas e registros profissionais.</p>
+        </div>
+        <div class="gallery">
+          <div class="shot big">Foto destaque</div>
+          <div class="shot">Evento / turma</div>
+          <div class="shot">Palestra / formação</div>
+          <div class="shot">Bastidor / equipe</div>
+          <div class="shot">Certificação / encontro</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="wrap grid-2">
+        <div class="card">
+          <h2>Contato e localização</h2>
+          <p style="color:var(--muted)">[Endereço, cidade, telefone, e-mail, Instagram e WhatsApp.]</p>
+          <div class="course-img" style="height:190px">Mapa / Google Maps</div>
+        </div>
+        <div class="card">
+          <h2>Como os dados podem ser enviados</h2>
+          <p style="color:var(--muted)">A página estática pode usar JavaScript para enviar os dados para um endpoint do Google Apps Script. O Web App recebe a solicitação, grava na planilha e pode disparar e-mails automáticos.</p>
+          <p style="color:var(--muted)">Para uso público, o Web App deve ser implantado com acesso adequado, normalmente executando como proprietário e acessível a qualquer pessoa com o link.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-box">
+      <strong>SAM</strong>
+      <span>Modelo de página demonstrativa • substituir textos, imagens e formulários pela versão final.</span>
+    </div>
+  </footer>
+
+  <script>
+    const ENDPOINT_APPS_SCRIPT = "COLE_AQUI_A_URL_DO_WEB_APP";
+
+    document.getElementById('leadForm').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const status = document.getElementById('status');
+      const data = Object.fromEntries(new FormData(ev.target).entries());
+      data.origem = 'pagina-web-inicial';
+      data.dataEnvio = new Date().toISOString();
+
+      // Modelo 1: simulação local
+      console.log('Lead capturado:', data);
+      status.textContent = 'Simulação concluída. Na versão final, estes dados seriam enviados para a planilha.';
+
+      // Modelo 2: envio real para Apps Script, após publicar o Web App:
+      // await fetch(ENDPOINT_APPS_SCRIPT, {
+      //   method: 'POST',
+      //   mode: 'no-cors',
+      //   headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      //   body: JSON.stringify(data)
+      // });
+      // status.textContent = 'Dados enviados com sucesso.';
+    });
+  </script>
+</body>
 </html>
